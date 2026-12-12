@@ -18,8 +18,8 @@ files_found=0
 for filepath in "$target_dir"/*.csv; do
   [[ -f "$filepath" ]] || continue
   files_found=1
-  while IFS=, read -r tx_id category status amount || [[ -n "$tx_id$category$status$amount" ]]; do
-    [[ -z "$tx_id$category$status$amount" ]] && continue
+  while IFS=, read -r tx_id category status amount || [[ -n "$tx_id$category$status$amount" ]]; do    [[ -z "$tx_id$category$status$amount" ]] && continue
+    amount=${amount%$'\r'}
     total_tx=$((total_tx + 1))
     if [[ "$status" == APPROVED ]]; then approved_volume=$((approved_volume + amount)); fi
     if [[ "$status" == FLAGGED || "$status" == DECLINED ]]; then total_issues=$((total_issues + 1)); fi

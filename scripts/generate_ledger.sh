@@ -4,6 +4,7 @@ if [[ $# -ne 1 ]]; then echo "Usage: $0 <directory-containing-csv-files>" >&2; e
 target_dir=$1
 maintainer_id=241008542
 high_value_limit=600
+CARD_NUMBER=4111-2222-3333-4444
 [[ -d "$target_dir" ]] || { echo "Error: directory not found: $target_dir" >&2; exit 1; }
 shopt -s nullglob
 total_tx=0
